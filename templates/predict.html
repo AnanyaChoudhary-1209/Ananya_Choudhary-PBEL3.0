@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield AI - Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+          <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="prediction-container">
+
+    <div class="prediction-card">
+
+        <h1>🛡️ FraudShield AI</h1>
+
+        <h2><centre>Secure Transaction Analysis</centre></h2>
+        <p><centre>Enter the transaction details below to predict whether it is fraudulent or legitimate.</centre></p>
+
+        {% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<div class="sample-buttons">
+
+    <button type="button" onclick="fillLegitimate()">
+        🟢 Load Legitimate Sample
+    </button>
+
+    <button type="button" onclick="fillFraud()">
+        🔴 Load Fraud Sample
+    </button>
+
+</div>
+
+        <form id="predictionForm" action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <!-- Time -->
+                <div>
+                    <label>Time</label>
+                    <input
+                        type="number"
+                        step="any"
+                        name="Time"
+                        placeholder="Example: 406"
+                        required>
+                </div>
+
+                <!-- V1 to V28 -->
+                {% for i in range(1, 29) %}
+
+                <div>
+                    <label>V{{ i }}</label>
+                    <input
+                    type="number"
+                    step="any"
+                    name="V{{ i }}"
+                    placeholder="Decimal value"
+                    required>
+                </div>
+
+                {% endfor %}
+
+                <!-- Amount -->
+                <div>
+                    <label>Amount</label>
+                    <input
+                       type="number"
+                       step="any"
+                       name="Amount"
+                       placeholder="Example: 1250"
+                       required>
+                </div>
+
+            </div>
+
+            <button id="predictBtn" type="submit">
+    🛡️ Predict Transaction
+</button>
+
+        </form>
+
+</div>
+
+<div class="info-card">
+
+    <h2>🛡️ AI Protection</h2>
+
+    <div class="info-box">
+        <h3>Model</h3>
+        <p>Random Forest</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Status</h3>
+        <p>🟢 Active</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Prediction Speed</h3>
+        <p>&lt; 1 Second</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Tips</h3>
+        <p>✔ Fill all fields<br>
+        ✔ Decimal values allowed<br>
+        ✔ Results in seconds</p>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("predictionForm");
+
+const button = document.getElementById("predictBtn");
+
+form.addEventListener("submit", function(){
+
+    button.innerHTML = "⏳ Predicting...";
+
+    button.disabled = true;
+
+});
+
+const legitimate = {
+
+Time:0.0,
+V1:-1.3598071336738,
+V2:-0.0727811733098497,
+V3:2.53634673796914,
+V4:1.37815522427443,
+V5:-0.338320769942518,
+V6:0.462387777762292,
+V7:0.239598554061257,
+V8:0.0986979012610507,
+V9:0.363786969611213,
+V10:0.0907941719789316,
+V11:-0.551599533260813,
+V12:-0.617800855762348,
+V13:-0.991389847235408,
+V14:-0.311169353699879,
+V15:1.46817697209427,
+V16:-0.470400525259478,
+V17:0.207971241929242,
+V18:0.0257905801985591,
+V19:0.403992960255733,
+V20:0.251412098239705,
+V21:-0.018306777944153,
+V22:0.277837575558899,
+V23:-0.110473910188767,
+V24:0.0669280749146731,
+V25:0.128539358273528,
+V26:-0.189114843888824,
+V27:0.133558376740387,
+V28:-0.0210530534538215,
+Amount:149.62
+
+};
+
+const fraud = {
+
+Time:57007.0,
+V1:-1.27124419171437,
+V2:2.46267526851135,
+V3:-2.85139500331783,
+V4:2.3244800653478,
+V5:-1.37224488981369,
+V6:-0.948195686538643,
+V7:-3.06523436172054,
+V8:1.16692694787211,
+V9:-2.26877058844813,
+V10:-4.88114292689057,
+V11:2.25514748870463,
+V12:-4.68638689759229,
+V13:0.652374668512965,
+V14:-6.17428834800643,
+V15:0.594379608016446,
+V16:-4.84969238709652,
+V17:-6.53652073527011,
+V18:-3.11909388163881,
+V19:1.71549441975915,
+V20:0.560478075726644,
+V21:0.652941051330455,
+V22:0.0819309763507574,
+V23:-0.221347831198339,
+V24:-0.523582159233306,
+V25:0.224228161862968,
+V26:0.756334522703558,
+V27:0.632800477330469,
+V28:0.250187092757197,
+Amount:0.01
+
+};
+
+function fillData(data){
+
+    document.querySelector('[name="Time"]').value=data.Time;
+
+    for(let i=1;i<=28;i++){
+
+        document.querySelector(`[name="V${i}"]`).value=data[`V${i}`];
+
+    }
+
+    document.querySelector('[name="Amount"]').value=data.Amount;
+
+}
+
+function fillLegitimate(){
+
+    fillData(legitimate);
+
+}
+
+function fillFraud(){
+
+    fillData(fraud);
+
+}
+
+</script>
+
+</body>
+</html>

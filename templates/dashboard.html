@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>FraudShield Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>🛡 FraudShield Dashboard</h1>
+
+<p>Your AI Powered Fraud Detection Center</p>
+
+<div class="gauge-card">
+
+    <h2>Model Accuracy</h2>
+
+    <div class="gauge" style="--percent:99.96">
+
+        <div class="gauge-value">
+    99.96%
+</div>
+
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+        <h2>Total Predictions</h2>
+
+        <h1>{{ total }}</h1>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Legitimate</h2>
+
+        <h1>{{ legitimate }}</h1>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Fraud Detected</h2>
+
+        <h1>{{ fraud }}</h1>
+
+    </div>
+
+</div>
+
+<div class="dashboard-buttons">
+
+<a href="/predict">
+
+<button>🛡 New Prediction</button>
+
+</a>
+
+<a href="/history">
+
+<button>📜 Transaction History</button>
+
+</a>
+
+<a href="/report">
+
+<button>📄 Reports</button>
+
+</a>
+
+<a href="/about">
+
+    <button>
+
+        ℹ About Project
+
+    </button>
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

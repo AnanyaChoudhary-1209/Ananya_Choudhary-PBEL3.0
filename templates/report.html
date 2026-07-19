@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Reports</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>📄 Fraud Report</h1>
+
+<p>Fraud Detection Summary</p>
+
+<div class="report-box">
+
+    <p><strong>Total Predictions:</strong> {{ total }}</p>
+
+    <p><strong>Legitimate:</strong> {{ legitimate }}</p>
+
+    <p><strong>Fraudulent:</strong> {{ fraud }}</p>
+
+    <hr>
+
+    <p><strong>Fraud Percentage:</strong> {{ fraud_percent }}%</p>
+
+    <p><strong>Safe Transactions:</strong> {{ safe_percent }}%</p>
+
+    <hr>
+
+    <p><strong>Model:</strong> Random Forest</p>
+
+    <p><strong>Database:</strong> SQLite</p>
+
+    <p><strong>Last Prediction:</strong> {{ last_prediction }}</p>
+
+</div>
+
+<a href="/dashboard">
+    <button>← Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

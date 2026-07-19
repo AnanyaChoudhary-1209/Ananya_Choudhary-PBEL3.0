@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+          <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="result-card">
+
+        <h1>Prediction Result</h1>
+
+        <div class="status-card {% if 'Legitimate' in result %}success{% else %}danger{% endif %}">
+
+            <h2>{{ result }}</h2>
+
+            <h3>Confidence: {{ confidence }}%</h3>
+
+            <h3>Risk Level: {{ risk }}</h3>
+            
+            <div class="progress-bar">
+                <div class="progress-fill"
+                    id="progressFill"
+                    style="width: 0%;">
+                </div>
+            </div>
+
+            <p>{{ message }}</p>
+
+        </div>
+
+        <div class="button-group">
+
+            <a href="/predict">
+                <button>🔄 Check Another Transaction</button>
+            </a>
+
+            <a href="/dashboard">
+                <button>📊 Go to Dashboard</button>
+            </a>
+
+            <a href="/">
+                <button>🏠 Back to Home</button>
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+       const confidence = {{ confidence }};
+
+       const progressBar = document.getElementById("progressFill");
+
+       setTimeout(() => {
+       progressBar.style.width = confidence + "%";
+       }, 200);
+
+</script>
+
+</body>
+
+</html>
